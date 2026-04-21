@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* ---- Custom animations ---- */
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-up    { animation: slide-up 0.3s ease both; }
+.animate-fade-in     { animation: fade-in 0.25s ease both; }
+.animate-fade-in-up  { animation: fade-in-up 0.4s ease both; }
+
+/* ---- Custom scrollbar ---- */
+.custom-scrollbar::-webkit-scrollbar       { width: 4px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+/* ---- Range input ---- */
+input[type=range] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #334155;
+  border-radius: 9999px;
+  height: 6px;
+  outline: none;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #3b82f6;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+input[type=range]::-webkit-slider-thumb:hover { background: #60a5fa; }
+
+/* ---- Spinning border animation ---- */
+.border-3 { border-width: 3px; }
+
+/* ---- Selection colour ---- */
+::selection { background: rgba(59, 130, 246, 0.3); }
+
+/* ---- Body base ---- */
+body { margin: 0; padding: 0; overflow: hidden; }
