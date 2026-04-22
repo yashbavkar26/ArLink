@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/gzip-onnx-wasm.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },
@@ -15,6 +15,7 @@
     "@tailwindcss/vite": "^4.2.4",
     "@vladmandic/face-api": "^1.7.15",
     "browser-image-compression": "^2.0.2",
+    "fflate": "^0.8.2",
     "lucide-react": "^1.8.0",
     "onnxruntime-web": "1.21.0",
     "react": "^19.2.5",

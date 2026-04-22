@@ -2,6 +2,7 @@ import { useState, useRef } from 'react';
 import { Bot, Upload, Play, AlertCircle } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore';
 import { loadImage, canvasToBlob } from '../../utils/imageUtils';
+import { ensureOnnxWasmReady } from '../../utils/onnxWasmLoader';
 
 export default function OnnxTool() {
   const { processedUrl, pushHistory, startProcessing, stopProcessing, setProgress, isProcessing, showNotification } = useAppStore();
@@ -29,14 +30,20 @@ export default function OnnxTool() {
 
   const handleRunInference = async () => {
     if (!modelFile || !processedUrl || isProcessing) return;
-    startProcessing('Initializing ONNX Runtime…');
-    setProgress(10);
-    addLog('Starting ONNX Runtime Web session…');
+    startProcessing('Preparing ONNX runtime...');
+    setProgress(5);
+    addLog('Starting ONNX Runtime Web session...');
 
     try {
       // Dynamically import to keep initial bundle small
       const ort = await import('onnxruntime-web');
-      setProgress(20);
+      await ensureOnnxWasmReady(
+        ort,
+        (value) => setProgress(value),
+        (msg) => addLog(msg),
+      );
+
+      setProgress(45);
       addLog('ONNX Runtime loaded');
 
       // Create session if not cached
@@ -50,7 +57,7 @@ export default function OnnxTool() {
         addLog(`Outputs: ${modelRef.current.outputNames.join(', ')}`);
       }
 
-      setProgress(50);
+      setProgress(55);
       addLog('Pre-processing image…');
 
       // Pre-process: resize to input size, normalise [0,1]
@@ -75,7 +82,7 @@ export default function OnnxTool() {
       const tensor = new ort.Tensor('float32', float32, [1, 3, inputSize.h, inputSize.w]);
       const feeds = { [inputName]: tensor };
 
-      setProgress(70);
+      setProgress(75);
       addLog('Running inference…');
       const results = await modelRef.current.run(feeds);
 

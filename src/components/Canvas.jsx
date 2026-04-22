@@ -156,6 +156,7 @@ export default function Canvas() {
                 <div className="flex flex-col items-center gap-4">
                   <div className="w-12 h-12 border-3 border-blue-500 border-t-transparent rounded-full animate-spin" />
                   <p className="text-white font-semibold text-sm">{processingLabel}</p>
+                  <p className="text-blue-300 text-xs font-medium">{Math.max(0, Math.min(100, Math.round(progress)))}%</p>
                 </div>
               </div>
             )}
